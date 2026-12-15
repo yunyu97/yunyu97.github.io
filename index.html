@@ -107,6 +107,8 @@
     .photo { margin: -22px -18px 22px; }
     .photo img { aspect-ratio: 4 / 3; object-position: 70% 50%; }
   }
+  .photo.research-map { background: #f7f9fc; }
+  .photo.research-map img {aspect-ratio: auto; object-fit: contain; }
   .footnote { margin-top: 26px; padding-top: 14px; border-top: 1px solid var(--line); font-size: .9rem; }
 
   .entry { display: grid; grid-template-columns: 130px 1fr; gap: 2px 22px; padding: 12px 0; border-top: 1px solid var(--line); }
@@ -201,6 +203,12 @@
 
   <!-- ===================== CV ===================== -->
   <section role="tabpanel" id="cv" aria-labelledby="tab-cv" class="panel" hidden>
+    <figure class="photo research-map">
+      <a href="assets/research-map.jpg" title="Open the research map at full size">
+        <img src="assets/research-map.jpg" width="3200" height="2400" loading="lazy"
+             alt="Research map. Published: solar neutrinos, HNL production and decay, decay phenomenology with CC–NC interference, constraints on HNL parameter space; reactor and stopped-pion neutrinos, CEνNS, nuclear recoils and quenching factors, distinguishing BSM effects from quenching uncertainties. Current: modular reactor, inverse beta decay and elastic scattering, positron, neutron and electron signatures, neutron-lifetime measurement; lepton collider, tau production and decay, tau-neutrino spectra and kinematics, tau-neutrino factory; Galactic center Sgr A*, cosmic-ray production and propagation, paleodetector recoils with atmospheric-neutrino backgrounds, reconstructing historical Galactic activity.">
+      </a>
+    </figure>
     <h2>Curriculum vitae</h2>
     <!-- To offer a PDF: upload cv.pdf (without the phone number) to this repo, then uncomment:
     <p><a class="btn ghost" href="cv.pdf">Download full CV (PDF)</a></p>
