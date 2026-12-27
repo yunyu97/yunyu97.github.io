@@ -130,6 +130,16 @@
   /* ---------- app cards: demo video on the left, description + downloads on the right ---------- */
   .app { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; align-items: center; }
   .app + .app { margin-top: 36px; padding-top: 32px; border-top: 1px solid var(--soft); }
+  .js .app[hidden] { display: none; }
+  .js .app.first { margin-top: 0; padding-top: 0; border-top: 0; }
+  .cats { display: none; flex-wrap: wrap; gap: 8px; margin: 0 0 30px; }
+  .js .cats { display: flex; }
+  .cats button {
+    appearance: none; border: 0; cursor: pointer; border-radius: 40px; padding: 8px 18px;
+    background: var(--chip); color: var(--heading); font: 600 .92rem "Open Sans", system-ui, sans-serif;
+  }
+  .cats button[aria-pressed="true"] { background-image: var(--grad); color: #fff; box-shadow: var(--shadow); }
+  .cats button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .app h3 { margin-top: 0; font-size: 1.3rem; }
   .app p { margin: 0 0 14px; }
   .demo { margin: 0; }
@@ -348,8 +358,14 @@
   <!-- ===================== Additional stuff ===================== -->
   <section role="tabpanel" id="more" aria-labelledby="tab-more" class="panel" hidden>
     <h2>Additional stuff</h2>
+    <!-- Each app lists its groups in data-cat; an app in two groups shows up under both. -->
+    <div class="cats" role="group" aria-label="Show apps for">
+      <button type="button" data-show="physics" aria-pressed="true">Physics</button>
+      <button type="button" data-show="media" aria-pressed="false">Media processing</button>
+      <button type="button" data-show="entertainment" aria-pressed="false">Entertainment</button>
+    </div>
 
-    <article class="app" aria-labelledby="cat-title">
+    <article class="app" data-cat="entertainment" aria-labelledby="cat-title">
       <figure class="demo">
         <video controls muted playsinline preload="metadata" width="1920" height="1080"
                poster="assets/professor-cat-demo-poster.jpg">
@@ -388,7 +404,7 @@
     </article>
 
 
-    <article class="app" aria-labelledby="bunny-title">
+    <article class="app" data-cat="entertainment" aria-labelledby="bunny-title">
       <figure class="demo">
         <video controls muted playsinline preload="metadata" width="1920" height="1080"
                poster="assets/study-bunny-demo-poster.jpg">
@@ -421,7 +437,7 @@
       </div>
     </article>
 
-    <article class="app" aria-labelledby="pai-title">
+    <article class="app" data-cat="media" aria-labelledby="pai-title">
       <figure class="demo">
         <video controls playsinline preload="metadata" width="1280" height="720"
                poster="assets/portraitai-demo-poster.jpg">
@@ -463,7 +479,7 @@
       </div>
     </article>
 
-    <article class="app" aria-labelledby="pfp-title">
+    <article class="app" data-cat="physics media" aria-labelledby="pfp-title">
       <figure class="demo">
         <video controls muted playsinline preload="metadata" width="1280" height="720"
                poster="assets/pdf-for-physicists-demo-poster.jpg">
@@ -510,7 +526,7 @@
       </div>
     </article>
 
-    <article class="app" aria-labelledby="cm-title">
+    <article class="app" data-cat="media entertainment" aria-labelledby="cm-title">
       <figure class="demo">
         <video controls playsinline preload="metadata" width="1440" height="880"
                poster="assets/chords-maker-demo-poster.jpg">
@@ -556,7 +572,46 @@
       </div>
     </article>
 
-    <article class="app" aria-labelledby="muc-title">
+    <article class="app" data-cat="physics" aria-labelledby="ax-title">
+      <figure class="demo">
+        <video controls muted playsinline preload="metadata" width="1920" height="1080"
+               poster="assets/arxiv-to-you-demo-poster.jpg">
+          <source src="assets/arxiv-to-you-demo.mp4" type="video/mp4">
+          <a href="assets/arxiv-to-you-demo.mp4">Watch the demo (MP4)</a>
+        </video>
+        <figcaption>47-second demo (no sound): paste a profile link, get the week’s papers that match it with the
+          reason for each, then the reminders by notification, email and calendar.</figcaption>
+      </figure>
+      <div>
+        <h3 id="ax-title">arXiv to you — daily reminders for the papers you should read</h3>
+        <p>Reads the new arXiv papers every day and reminds you about the ones close to your research. Paste a link to
+          your INSPIRE, Google Scholar, ORCID or arXiv author page, or your own website, and it works out your topics
+          and categories. Reminders come as a desktop notification, an email, a reading slot in your calendar, or all
+          three, and a paper stays on your list until you mark it as read. Every pick shows why it was chosen, and
+          “More like this” and “Not for me” teach it your taste.</p>
+        <div class="dl">
+          <div class="dl-row"><span class="os">Windows 10 / 11 (64-bit)</span>
+            <a class="btn" href="https://github.com/yunyu97/arxiv-to-you/releases/latest/download/arXivToYou-windows-setup.exe">Download installer</a>
+          </div>
+          <div class="dl-row"><span class="os">Linux (x86-64)</span>
+            <a class="btn" href="https://github.com/yunyu97/arxiv-to-you/releases/latest/download/arXivToYou-linux-x86_64.AppImage">Download AppImage</a>
+          </div>
+          <div class="dl-row"><span class="os">macOS</span>
+            <a class="btn" href="https://github.com/yunyu97/arxiv-to-you/releases/latest/download/arXivToYou-mac-apple-silicon.zip">Apple Silicon (M1–M4)</a>
+            <a class="btn ghost" href="https://github.com/yunyu97/arxiv-to-you/releases/latest/download/arXivToYou-mac-intel.zip">Intel</a>
+          </div>
+        </div>
+        <p class="small">Free and open source (MIT). The ranking runs on your computer. Installing a newer version on
+          Windows uninstalls the older one first and keeps your papers and settings. If Windows shows “Windows protected
+          your PC”, click <b>More info</b> → <b>Run anyway</b> (the installer isn’t code-signed). Mac: unzip and open the
+          app; the first time macOS says it can’t check it, click <b>Done</b>, then <b>System Settings › Privacy &amp;
+          Security</b> → <b>Open Anyway</b>. Linux: make the AppImage executable (<code>chmod +x</code>) and run it.
+          Thank you to arXiv for use of its open access interoperability; this app is not affiliated with arXiv.
+          <a href="https://github.com/yunyu97/arxiv-to-you">Source &amp; releases</a></p>
+      </div>
+    </article>
+
+    <article class="app" data-cat="physics" aria-labelledby="muc-title">
       <figure class="demo">
         <video controls muted playsinline preload="metadata" width="1280" height="720"
                poster="muon-collider-demo/media/poster.png">
@@ -610,13 +665,34 @@
         if (on && focus) t.focus();
       });
     }
+    // Groups on the "Additional stuff" tab: #physics, #media, #entertainment
+    var cats = Array.prototype.slice.call(document.querySelectorAll('.cats button'));
+    var apps = Array.prototype.slice.call(document.querySelectorAll('.app[data-cat]'));
+    var groups = cats.map(function (b) { return b.dataset.show; });
+    function group(name) {
+      var first = true;
+      cats.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.show === name); });
+      apps.forEach(function (a) {
+        a.hidden = a.dataset.cat.split(' ').indexOf(name) < 0;
+        a.classList.toggle('first', !a.hidden && first);
+        if (!a.hidden) first = false;
+        else a.querySelectorAll('video').forEach(function (v) { v.pause(); });
+      });
+    }
+    cats.forEach(function (b) {
+      b.addEventListener('click', function () { history.replaceState(null, '', '#' + b.dataset.show); group(b.dataset.show); });
+    });
+    group(groups[0]);
     // A hash is a tab (#cv), an old alias (#research), or something inside a tab (#projects):
     // open the right tab, and for an inner target scroll to it below the floating nav.
     function route() {
       var h = decodeURIComponent(location.hash.slice(1));
       h = aliases[h] || h;
       if (ids.indexOf(h) >= 0 || !h) { show(h); window.scrollTo({ top: 0, behavior: 'instant' }); return; }
+      if (groups.indexOf(h) >= 0) { group(h); show('more'); window.scrollTo({ top: 0, behavior: 'instant' }); return; }
       var el = document.getElementById(h);
+      var app = el && el.closest('.app[data-cat]');
+      if (app && app.hidden) group(app.dataset.cat.split(' ')[0]);
       var panel = el && el.closest('[role="tabpanel"]');
       show(panel ? panel.id : ids[0]);
       // wait one frame so the newly shown tab has its layout, then jump (not animate) to the target
